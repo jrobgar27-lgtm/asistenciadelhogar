@@ -1,0 +1,167 @@
+export default function AsistenciasDelHogar() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[#001B44] via-[#0033A0] to-[#0057FF] text-white relative">
+      {/* Botón flotante WhatsApp */}
+      <a
+        href="https://wa.me/573178501163"
+        target="_blank"
+        className="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-full shadow-2xl text-lg font-semibold z-50 animate-bounce"
+      >
+        💬 WhatsApp
+      </a>
+
+      <header className="text-center py-16 px-6">
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-wide">
+          🔧 Asistencias del HOGAR
+        </h1>
+        <p className="text-xl md:text-2xl max-w-3xl mx-auto">
+          Instalaciones y Mantenimiento General con calidad, cumplimiento y responsabilidad.
+        </p>
+        <div className="mt-6 text-2xl font-bold">
+          📞 317 850 1163
+        </div>
+      </header>
+
+      <section className="grid md:grid-cols-2 gap-8 px-6 md:px-16 pb-16">
+        <ServiceCard
+          title="⚡ Instalaciones eléctricas"
+          items={[
+            "Instalación y reparación de redes eléctricas residenciales",
+            "Cambio de tomacorrientes, interruptores y breakers",
+            "Instalación de puntos eléctricos nuevos",
+            "Revisión y mantenimiento preventivo",
+            "Corrección de fallas y cortocircuitos",
+          ]}
+        />
+
+        <ServiceCard
+          title="💡 Instalación de luminarias"
+          items={[
+            "Instalación de lámparas decorativas y LED",
+            "Plafones, ojos de buey, reflectores y luces exteriores",
+            "Cambio y modernización de iluminación",
+            "Asesoría en ahorro energético",
+          ]}
+        />
+
+        <ServiceCard
+          title="🌐 Cableado e instalación de internet"
+          items={[
+            "Cableado estructurado para redes",
+            "Instalación y organización de cable UTP",
+            "Configuración básica de routers y módems",
+            "Optimización de señal WiFi",
+          ]}
+        />
+
+        <ServiceCard
+          title="📺 Instalación de bases para televisores"
+          items={[
+            "Instalación segura de soportes fijos y móviles",
+            "Montaje profesional con nivelación",
+            "Organización y ocultamiento de cables",
+          ]}
+        />
+
+        <ServiceCard
+          title="🏠 Mantenimiento general del hogar"
+          items={[
+            "Reparaciones locativas",
+            "Instalación de accesorios",
+            "Ajustes y mejoras residenciales",
+            "Servicio técnico preventivo y correctivo",
+          ]}
+        />
+      </section>
+
+      {/* Testimonios */}
+      <section className="bg-white text-[#0033A0] py-16 px-6 md:px-16">
+        <h2 className="text-3xl font-bold text-center mb-12">Lo que dicen nuestros clientes</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <Testimonial
+            name="Carlos M."
+            text="Excelente servicio, muy puntuales y organizados. Solucionaron mi problema eléctrico el mismo día."
+          />
+          <Testimonial
+            name="Laura G."
+            text="Instalaron mis lámparas LED y quedaron perfectas. Muy profesionales y recomendados."
+          />
+          <Testimonial
+            name="Andrés R."
+            text="Me organizaron todo el cableado del internet y mejoró mucho la señal WiFi. Trabajo garantizado."
+          />
+        </div>
+      </section>
+
+      {/* Formulario de contacto */}
+      <section className="py-16 px-6 md:px-16 bg-[#002366]">
+        <h2 className="text-3xl font-bold text-center mb-10">Solicita tu servicio</h2>
+        <form className="max-w-3xl mx-auto grid gap-6">
+          <input
+            type="text"
+            placeholder="Nombre completo"
+            className="p-4 rounded-xl text-black"
+          />
+          <input
+            type="tel"
+            placeholder="Número de contacto"
+            className="p-4 rounded-xl text-black"
+          />
+          <textarea
+            placeholder="Describe el servicio que necesitas"
+            rows="4"
+            className="p-4 rounded-xl text-black"
+          ></textarea>
+          <button
+            type="submit"
+            className="bg-green-500 hover:bg-green-600 py-4 rounded-xl text-lg font-bold"
+          >
+            Enviar solicitud
+          </button>
+        </form>
+      </section>
+
+      {/* Beneficios */}
+      <section className="bg-white text-[#0033A0] py-12 px-6 md:px-16">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-6">¿Por qué elegirnos?</h2>
+          <div className="grid md:grid-cols-2 gap-6 text-lg">
+            <p>✅ Trabajo garantizado</p>
+            <p>✅ Puntualidad y cumplimiento</p>
+            <p>✅ Materiales de calidad</p>
+            <p>✅ Atención personalizada</p>
+          </div>
+          <p className="mt-8 text-xl font-semibold">
+            Brindamos confianza, seguridad y soluciones prácticas para que tu hogar funcione perfectamente.
+          </p>
+        </div>
+      </section>
+
+      <footer className="text-center py-8 bg-black text-sm">
+        © {new Date().getFullYear()} Asistencias del Hogar – Todos los derechos reservados.
+      </footer>
+    </div>
+  );
+}
+
+function ServiceCard({ title, items }) {
+  return (
+    <div className="bg-[#0047FF] rounded-2xl p-6 shadow-2xl hover:scale-105 transition-transform duration-300">
+      <h3 className="text-2xl font-bold mb-4">{title}</h3>
+      <ul className="list-disc list-inside space-y-2 text-base">
+        {items.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Testimonial({ name, text }) {
+  return (
+    <div className="bg-[#E6F0FF] p-6 rounded-2xl shadow-lg">
+      <p className="italic mb-4">"{text}"</p>
+      <p className="font-bold">– {name}</p>
+    </div>
+  );
+}
